@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunter Souvik | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <meta name="description" content="Hunter Souvik - Professional FiveM Developer, QBCore Enthusiast, and Content Creator. Specializing in Lua, JavaScript, and custom GTA V server scripts.">
+    <meta name="keywords" content="Hunter Souvik, FiveM Developer, QBCore, Lua Scripting, GTA V Mods, Portfolio">
+    <meta property="og:title" content="Hunter Souvik | Portfolio">
+    <meta property="og:description" content="Professional FiveM Developer & QBCore Enthusiast.">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/94715413?v=4">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            900: '#050510',
+                            800: '#10101a',
+                            700: '#151525',
+                            accent: '#00F0FF',
+                            pink: '#FF00FF',
+                            neon: '#39FF14',
+                            star: '#E0E0FF',
+                        }
+                    },
+                    animation: {
+                        'flicker': 'flicker 1.5s infinite alternate',
+                        'glitch': 'glitch 2s infinite',
+                        'scan': 'scan 6s linear infinite',
+                        'pulse-neon': 'pulse-neon 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        flicker: {
+                            '0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100%': { opacity: 1 },
+                            '20%, 21.999%, 63%, 63.999%, 65%, 69.999%': { opacity: 0.4 },
+                        },
+                        glitch: {
+                            '0%': { transform: 'translate(0)' },
+                            '20%': { transform: 'translate(-3px, 3px)' },
+                            '40%': { transform: 'translate(-3px, -3px)' },
+                            '60%': { transform: 'translate(3px, 3px)' },
+                            '80%': { transform: 'translate(3px, -3px)' },
+                            '100%': { transform: 'translate(0)' },
+                        },
+                        'pulse-neon': {
+                            '0%, 100%': { textShadow: '0 0 10px #00F0FF, 0 0 20px #00F0FF', opacity: 1 },
+                            '50%': { textShadow: '0 0 20px #00F0FF, 0 0 40px #00F0FF', opacity: 0.8 },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: #050510;
+            color: #E0E0FF;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        #cyberCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .cyber-bg {
+            background-image: linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: center center;
+        }
+
+        .glass-panel {
+            background: rgba(16, 16, 26, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+        }
+
+        .glitch-text {
+            position: relative;
+            text-shadow: 2px 2px #FF00FF, -2px -2px #00F0FF;
+            animation: glitch-skew 1s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0.5deg); }
+            100% { transform: skew(-0.5deg); }
+        }
+
+        .cyber-btn {
+            position: relative;
+            background: transparent;
+            border: 1px solid #00F0FF;
+            color: #00F0FF;
+            overflow: hidden;
+            transition: 0.3s;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .cyber-btn:hover {
+            background: #00F0FF;
+            color: #050510;
+            box-shadow: 0 0 30px #00F0FF;
+        }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+
+        .scanline-overlay {
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 240, 255, 0.02) 50%);
+            background-size: 100% 4px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+            z-index: 99;
+            pointer-events: none;
+        }
+
+        .hologram-text {
+            color: #00F0FF;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            animation: flicker 0.1s infinite;
+        }
+
+        @keyframes hologram-shift {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .space-card {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+
+        .space-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 217, 255, 0.25);
+            border-color: rgba(0, 217, 255, 0.5);
+        }
+
+        .skill-orbit {
+            position: absolute;
+            border: 1px dashed rgba(0, 217, 255, 0.3);
+            border-radius: 50%;
+            animation: spin 30s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .satellite {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #00D9FF;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #00D9FF;
+        }
+
+        .wormhole {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wormhole::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.8) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+            z-index: 0;
+        }
+
+        .wormhole:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00D9FF, transparent);
+            animation: scan 4s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(100vh);
+            }
+        }
+
+        .constellation-line {
+            stroke: rgba(0, 217, 255, 0.3);
+            stroke-width: 1;
+            fill: none;
+            stroke-dasharray: 5, 5;
+            animation: dash 20s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -100;
+            }
+        }
+
+        .gravity-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .gravity-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(0, 217, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .gravity-btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .typewriter::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .parallax-layer {
+            will-change: transform;
+        }
+
+        .black-hole {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, #4a4a6a, #0B0B1F);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(189, 0, 255, 0.5), inset 0 0 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .black-hole::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid rgba(189, 0, 255, 0.3);
+            border-radius: 50%;
+            animation: accretion 4s linear infinite;
+        }
+
+        @keyframes accretion {
+            0% {
+                transform: rotate(0deg) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            background: rgba(0, 217, 255, 0.5);
+            border: 2px solid #00D9FF;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            transition: transform 0.1s ease-out;
+            mix-blend-mode: screen;
+            box-shadow: 0 0 15px #00D9FF;
+        }
+
+        .cursor-hover {
+            transform: scale(3);
+            background: rgba(189, 0, 255, 0.2);
+            border-color: #BD00FF;
+            box-shadow: 0 0 25px #BD00FF;
+        }
+
+        .neon-border-anim {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-border-anim::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(90deg, #00D9FF, #BD00FF, #FF6B35, #00D9FF);
+            background-size: 400% 400%;
+            z-index: -1;
+            animation: neon-gradient 8s linear infinite;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .neon-border-anim:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes neon-gradient {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+    </style>
+</head>
+
+<body class="font-sans selection:bg-space-accent selection:text-space-900">
+
+    <!-- Cyber Canvas -->
+    <canvas id="cyberCanvas"></canvas>
+
+    <div class="scanline-overlay"></div>
+    <div class="vignette"></div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor hidden md:block" id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-[110] px-6 py-4 flex justify-between items-center bg-cyber-900/80 backdrop-blur-lg border-b border-cyber-accent/10">
+        <div class="flex items-center gap-3 group cursor-pointer">
+            <div
+                class="w-10 h-10 bg-cyber-accent flex items-center justify-center clip-path-poly transition-transform group-hover:rotate-90" 
+                style="clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);">
+                <span class="font-mono font-bold text-cyber-900 text-lg">H</span>
+            </div>
+            <span class="font-mono text-xl font-bold tracking-tighter text-cyber-accent skew-x-[-15deg]">HUNTER_ROOT</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-8 px-8 py-2">
+            <a href="#mission" class="font-mono text-xs tracking-[0.2em] text-cyber-star/70 hover:text-cyber-accent transition-colors">ACCESS_BIO</a>
+            <a href="#systems" class="font-mono text-xs tracking-[0.2em] text-cyber-star/70 hover:text-cyber-accent transition-colors">CORE_PROJS</a>
+            <a href="#telemetry" class="font-mono text-xs tracking-[0.2em] text-cyber-star/70 hover:text-cyber-accent transition-colors">SYS_STATS</a>
+            <a href="#transmission"
+                class="cyber-btn px-6 py-2 font-mono text-xs font-bold tracking-[0.2em]">
+                TRANSMIT
+            </a>
+        </div>
+    </nav>
+
+    <!-- App State Indicator -->
+    <div class="fixed bottom-6 left-6 z-[110] font-mono text-[10px] text-cyber-accent/50 hidden md:block">
+        <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyber-accent animate-pulse"></span>
+                <span>SYSTEM_STATUS: STABLE</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyber-pink animate-pulse"></span>
+                <span>SECURE_LINK: ENCRYPTED</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden cyber-bg">
+        <!-- Backdrop Graphic -->
+        <div class="absolute inset-0 z-0 opacity-20 filter grayscale opacity-30">
+             <img src="assets/projects/cyber_bg.png" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div class="mb-6 inline-block">
+                <span
+                    class="font-mono text-cyber-accent text-[10px] tracking-[0.5em] border border-cyber-accent/30 px-6 py-2 bg-cyber-accent/5">
+                    INTERFACE_NODE // 2026.03.23
+                </span>
+            </div>
+
+            <h1 class="font-mono font-black text-6xl md:text-8xl lg:text-9xl mb-8 leading-none tracking-tighter italic">
+                <span class="block hologram-text glitch-text">HUNTER</span>
+                <span class="block text-cyber-star glitch-text" style="animation-delay: -0.5s;">SOUVIK</span>
+            </h1>
+
+            <p class="font-mono text-sm md:text-base text-cyber-star/60 max-w-xl mx-auto mb-12"
+                id="typewriter">
+                <ctrl94> INITIATING_HACKER_PROTOCOL...
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="#systems"
+                    class="gravity-btn group relative px-8 py-4 bg-transparent border-2 border-space-accent text-space-accent font-mono font-bold rounded-full overflow-hidden hover:text-space-900">
+                    <span class="relative z-10 flex items-center gap-2">
+                        EXPLORE SYSTEMS
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                </a>
+                <a href="#telemetry"
+                    class="px-8 py-4 glass-panel text-space-star font-mono rounded-full hover:bg-space-accent/10 transition-all border border-space-star/20">
+                    VIEW_TELEMETRY.exe
+                </a>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="glass-panel p-4 rounded-2xl text-center group hover:border-cyber-accent/50 transition-all">
+                    <div
+                        class="font-mono font-black text-3xl text-cyber-accent mb-1 group-hover:scale-110 transition-transform">
+                        3+</div>
+                    <div class="font-mono text-[10px] text-cyber-star/50 tracking-tighter">YEARS SCRIPTING</div>
+                </div>
+                <div class="glass-panel p-4 rounded-2xl text-center group hover:border-cyber-accent/50 transition-all">
+                    <div
+                        class="font-mono font-black text-3xl text-cyber-pink mb-1 group-hover:scale-110 transition-transform">
+                        15+</div>
+                    <div class="font-mono text-[10px] text-cyber-star/50 tracking-tighter">REPOS SHIPPED</div>
+                </div>
+                <div class="glass-panel p-4 rounded-2xl text-center group hover:border-cyber-accent/50 transition-all">
+                    <div
+                        class="font-mono font-black text-3xl text-cyber-accent mb-1 group-hover:scale-110 transition-transform">
+                        400+</div>
+                    <div class="font-mono text-[10px] text-cyber-star/50 tracking-tighter">BOT COMMANDS</div>
+                </div>
+                <div class="glass-panel p-4 rounded-2xl text-center group hover:border-cyber-accent/50 transition-all">
+                    <div
+                        class="font-mono font-black text-3xl text-cyber-star mb-1 group-hover:scale-110 transition-transform">
+                        100%</div>
+                    <div class="font-mono text-[10px] text-cyber-star/50 tracking-tighter">COMMITMENT</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <span class="font-mono text-[10px] tracking-widest text-cyber-accent">DESCEND</span>
+            <div class="w-px h-12 bg-gradient-to-b from-cyber-accent to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Mission Section (About) -->
+    <section id="mission" class="relative py-32 overflow-hidden cyber-bg">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative glass-panel rounded-3xl border border-cyber-accent/20 overflow-hidden group">
+                        <!-- Hologram Avatar -->
+                        <div class="h-80 relative overflow-hidden flex items-center justify-center p-8 bg-cyber-900/50">
+                            <div class="absolute inset-0 bg-gradient-to-t from-cyber-900 via-transparent to-transparent z-10"></div>
+                            <div class="w-64 h-64 border border-cyber-accent/30 relative flex items-center justify-center animate-pulse-neon" style="clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);">
+                                <img src="https://avatars.githubusercontent.com/u/94715413?v=4" alt="Hunter Souvik" class="w-[95%] h-[95%] object-cover filter brightness-90 contrast-125 grayscale hover:grayscale-0 transition-all duration-700" style="clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);">
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-2 mb-6">
+                                <div class="w-2 h-2 rounded-full bg-cyber-accent animate-ping"></div>
+                                <span class="font-mono text-xs text-cyber-star/50">TACTICAL_INTERFACE_v7.0</span>
+                            </div>
+                            <!-- Terminal -->
+                            <div class="bg-black/60 border border-cyber-accent/20 p-4 font-mono text-[10px] text-cyber-accent h-40 overflow-y-auto" id="terminal">
+                                <div class="mb-1">> INJECTING_BIO_OVERRIDE...</div>
+                                <div class="mb-1 text-cyber-neon">[SUCCESS] ACCESS_GRANTED</div>
+                                <div class="mb-1">> SCANNING_SKILL_NODES...</div>
+                            </div>
+                        </div>
+                    </div>
+                
+                <div>
+                    <h2 class="font-mono font-black text-5xl md:text-6xl mb-8 skew-x-[-10deg]">
+                        <span class="text-cyber-accent">CORE</span>
+                        <span class="text-cyber-star">PROTOCOL</span>
+                    </h2>
+                    <div class="space-y-6 font-mono text-sm text-cyber-star/80 leading-relaxed">
+                        <p>
+                            // Professional FiveM Developer and QBCore Architect. I engineered distributed server-side logic and deterministic gameplay scripts for the GTA V ecosystem.
+                        </p>
+                        <p>
+                            // Leveraging Lua and High-Performance JavaScript, I resolve complex synchronization bottlenecks and deploy immersive NUI interfaces for high-concurrency environments.
+                        </p>
+                        <p>
+                            // CURRENT_FOCUS: <span class="text-cyber-accent">QBCore_Core_Optimization</span>,
+                            <span class="text-cyber-pink">FiveM_Advanced_APIs</span>, and <span
+                                class="text-cyber-accent">Secure_Network_Payloads</span>.
+                        </p>
+                    </div>
+
+                    <div class="mt-12 flex flex-wrap gap-4">
+                        <div class="flex items-center gap-3 px-4 py-2 bg-cyber-accent/5 border border-cyber-accent/20 font-mono text-[10px] text-cyber-accent">
+                            <span class="w-1.5 h-1.5 bg-cyber-accent animate-pulse"></span>
+                            PROTOCOL: ACTIVE
+                        </div>
+                        <div class="flex items-center gap-3 px-4 py-2 bg-cyber-pink/5 border border-cyber-pink/20 font-mono text-[10px] text-cyber-pink">
+                            <span class="w-1.5 h-1.5 bg-cyber-pink animate-pulse"></span>
+                            LINK: ENCRYPTED
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Logs (Timeline) -->
+    <section id="logs" class="relative py-32 overflow-hidden border-t border-cyber-accent/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-24">
+                <span class="font-mono text-cyber-accent text-[10px] tracking-[0.5em]">HISTORICAL_UPSTREAM_NODES</span>
+                <h2 class="font-mono font-black text-5xl md:text-6xl mt-4 text-cyber-star skew-x-[-8deg]">MISSION_LOGS</h2>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-px bg-cyber-accent/20"></div>
+
+                <!-- Event 1 -->
+                <div class="relative mb-24 group">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 mb-6 md:mb-0 md:pr-16 md:text-right">
+                            <span class="font-mono text-cyber-accent text-xs mb-2 block">2023 - PRESENT</span>
+                            <h3 class="text-2xl font-mono font-bold text-cyber-star group-hover:text-cyber-accent transition-colors">DEEP_ARCHITECT</h3>
+                            <p class="font-mono text-[10px] text-cyber-star/40 mt-3 leading-relaxed">Orchestrating deterministic logic clusters and low-latency synchronization modules for high-capacity networks.</p>
+                        </div>
+                        <div class="absolute left-[-4px] md:left-1/2 md:-translate-x-1/2 w-2 h-2 bg-cyber-accent rounded-full shadow-[0_0_10px_#00F0FF]"></div>
+                        <div class="md:w-1/2 md:pl-16"></div>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="relative mb-24 group">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2"></div>
+                        <div class="absolute left-[-4px] md:left-1/2 md:-translate-x-1/2 w-2 h-2 bg-cyber-pink rounded-full shadow-[0_0_10px_#FF00FF]"></div>
+                        <div class="md:w-1/2 md:pl-16">
+                            <span class="font-mono text-cyber-pink text-xs mb-2 block">2021 - 2023</span>
+                            <h3 class="text-2xl font-mono font-bold text-cyber-star group-hover:text-cyber-pink transition-colors">ORBITAL_ENGINEER</h3>
+                            <p class="font-mono text-[10px] text-cyber-star/40 mt-3 leading-relaxed">Engineered high-performance packet-switching protocols and responsive NUI frameworks. Specialized in secure payloads.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="relative group">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 mb-6 md:mb-0 md:pr-16 md:text-right">
+                            <span class="font-mono text-cyber-accent text-xs mb-2 block">2019 - 2021</span>
+                            <h3 class="text-2xl font-mono font-bold text-cyber-star group-hover:text-cyber-accent transition-colors">INIT_SEQUENCE</h3>
+                            <p class="font-mono text-[10px] text-cyber-star/40 mt-3 leading-relaxed">System initialization. First-phase exploration of FiveM scripting and server-side state machines.</p>
+                        </div>
+                        <div class="absolute left-[-4px] md:left-1/2 md:-translate-x-1/2 w-2 h-2 bg-cyber-accent rounded-full shadow-[0_0_10px_#00F0FF]"></div>
+                        <div class="md:w-1/2 md:pl-16"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Systems Section (Projects) -->
+    <section id="systems" class="relative py-32 overflow-hidden border-t border-cyber-accent/10">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <span class="font-mono text-cyber-accent text-[10px] tracking-[0.4em]">ROOT_ACCESS_REPOSITORIES</span>
+                <h2 class="font-mono font-black text-5xl md:text-6xl mt-4 text-cyber-star skew-x-[-5deg]">CORE_PROJECTS</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="glass-panel group cursor-pointer neon-border-anim" onclick="window.open('https://github.com/HunterSouvik/hunter-phone2', '_blank')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="assets/projects/phone.png" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-cyber-900/60 mix-blend-multiply"></div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="font-mono text-cyber-accent text-xs border border-cyber-accent px-4 py-2 bg-cyber-900/80">ACCESS_DATA</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-mono font-bold text-xl text-cyber-star group-hover:text-cyber-accent transition-colors">HUNTER_PHONE_V2</h3>
+                            <span class="text-[10px] font-mono text-cyber-accent bg-cyber-accent/10 px-2 py-0.5 border border-cyber-accent/20">STABLE</span>
+                        </div>
+                        <p class="font-mono text-[11px] text-cyber-star/50 mb-6">Advanced NUI-powered mobile interface for high-tier FiveM server integration.</p>
+                        <div class="flex gap-2">
+                             <span class="text-[9px] font-mono text-cyber-accent border border-cyber-accent/30 px-2 py-1">JAVASCRIPT</span>
+                             <span class="text-[9px] font-mono text-cyber-pink border border-cyber-pink/30 px-2 py-1">NUI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="glass-panel group cursor-pointer neon-border-anim" onclick="window.open('https://github.com/HunterSouvik/Hunter-Mike-Coffee-Shop', '_blank')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="assets/projects/coffee.png" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-cyber-900/60 mix-blend-multiply"></div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="font-mono text-cyber-accent text-xs border border-cyber-accent px-4 py-2 bg-cyber-900/80">READ_SOURCE</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-mono font-bold text-xl text-cyber-star group-hover:text-cyber-accent transition-colors">COFFEE_SHOP_CORE</h3>
+                            <span class="text-[10px] font-mono text-cyber-pink bg-cyber-pink/10 px-2 py-0.5 border border-cyber-pink/20">LIVE</span>
+                        </div>
+                        <p class="font-mono text-[11px] text-cyber-star/50 mb-6">Optimized QBCore career framework featuring deterministic inventory logic.</p>
+                        <div class="flex gap-2">
+                             <span class="text-[9px] font-mono text-cyber-accent border border-cyber-accent/30 px-2 py-1">LUA</span>
+                             <span class="text-[9px] font-mono text-cyber-accent border border-cyber-accent/30 px-2 py-1">QBCORE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="glass-panel group cursor-pointer neon-border-anim" onclick="window.open('https://github.com/HunterSouvik/keep-backpack', '_blank')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="assets/projects/backpack.png" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-cyber-900/60 mix-blend-multiply"></div>
+                        <span class="absolute top-2 right-2 font-mono text-[8px] text-cyber-accent opacity-50">#003_SYS</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-mono font-bold text-xl text-cyber-star group-hover:text-cyber-accent mb-4">KEEP_BACKPACK_INV</h3>
+                        <p class="font-mono text-[11px] text-cyber-star/50 mb-6">Persistent inventory-aware physical asset management for player loadouts.</p>
+                        <div class="flex gap-2">
+                             <span class="text-[9px] font-mono text-cyber-accent border border-cyber-accent/30 px-2 py-1">LUA</span>
+                             <span class="text-[9px] font-mono text-cyber-accent border border-cyber-accent/30 px-2 py-1">FIVEM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="https://github.com/HunterSouvik" target="_blank" class="cyber-btn px-10 py-4 font-mono text-xs tracking-[0.3em]">
+                    ACCESS_FULL_ARCHIVE
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Telemetry Section (Skills) -->
+    <section id="telemetry" class="relative py-32 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <span class="font-mono text-space-accent text-sm tracking-[0.3em]">SYSTEM DIAGNOSTICS</span>
+                <h2 class="font-sans font-black text-5xl md:text-6xl mt-4 text-space-star">TECH TELEMETRY</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Skill Categories -->
+                <div class="space-y-8">
+                    <div class="glass-panel p-6 border-l-4 border-cyber-accent">
+                        <h3 class="font-mono text-cyber-accent text-lg mb-6 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-cyber-accent animate-pulse"></span>
+                            SCRIPTING_LOGIC.dll
+                        </h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-accent/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-accent hover:text-cyber-accent transition-all cursor-default">Lua</span>
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-accent/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-accent hover:text-cyber-accent transition-all cursor-default">JavaScript</span>
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-accent/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-accent hover:text-cyber-accent transition-all cursor-default">Python</span>
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-accent/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-accent hover:text-cyber-accent transition-all cursor-default">SQL</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 border-l-4 border-cyber-pink">
+                        <h3 class="font-mono text-cyber-pink text-lg mb-6 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-cyber-pink animate-pulse"></span>
+                            FRAMEWORKS_&_APIS.sys
+                        </h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-pink/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-pink hover:text-cyber-pink transition-all cursor-default">QBCore</span>
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-pink/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-pink hover:text-cyber-pink transition-all cursor-default">FiveM API</span>
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-pink/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-pink hover:text-cyber-pink transition-all cursor-default">Node.js</span>
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-pink/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-pink hover:text-cyber-pink transition-all cursor-default">Discord.js</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 border-l-4 border-cyber-accent">
+                        <h3 class="font-mono text-cyber-accent text-lg mb-6 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 bg-cyber-accent animate-pulse"></span>
+                            CORE_SYSTEMS.exe
+                        </h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-accent/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-accent hover:text-cyber-accent transition-all cursor-default">C++</span>
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-accent/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-accent hover:text-cyber-accent transition-all cursor-default">Git</span>
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-accent/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-accent hover:text-cyber-accent transition-all cursor-default">Linux</span>
+                            <span class="px-4 py-2 bg-cyber-900/50 border border-cyber-accent/20 font-mono text-xs text-cyber-star/70 hover:border-cyber-accent hover:text-cyber-accent transition-all cursor-default">NUI/CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Stats -->
+                <div class="relative">
+                    <div class="glass-panel p-8 rounded-3xl h-full flex flex-col justify-center">
+                        <h3 class="font-mono text-cyber-accent mb-8 text-center italic tracking-widest text-xs">SYSTEM_EFFICIENCY</h3>
+
+                        <div class="space-y-8">
+                            <div>
+                                <div class="flex justify-between mb-2 font-mono text-[10px]">
+                                    <span class="text-cyber-accent">CORE_INTEGRITY</span>
+                                    <span class="text-cyber-star">98%</span>
+                                </div>
+                                <div class="h-1 bg-cyber-900 border border-cyber-accent/10 overflow-hidden">
+                                    <div class="h-full bg-cyber-accent w-[98%] relative">
+                                        <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2 font-mono text-[10px]">
+                                    <span class="text-cyber-pink">LATENCY_SYNC</span>
+                                    <span class="text-cyber-star">95%</span>
+                                </div>
+                                <div class="h-1 bg-cyber-900 border border-cyber-pink/10 overflow-hidden">
+                                    <div class="h-full bg-cyber-pink w-[95%] relative">
+                                        <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2 font-mono text-[10px]">
+                                    <span class="text-cyber-accent">UX_HOLOGRAPHICS</span>
+                                    <span class="text-cyber-star">100%</span>
+                                </div>
+                                <div class="h-1 bg-cyber-900 border border-cyber-accent/10 overflow-hidden">
+                                    <div class="h-full bg-cyber-accent w-[100%] relative">
+                                        <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2 font-mono text-[10px]">
+                                    <span class="text-cyber-star">CREATIVE_BANDWIDTH</span>
+                                    <span class="text-cyber-star">∞</span>
+                                </div>
+                                <div class="h-1 bg-cyber-900 border border-cyber-star/10 overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-cyber-accent via-cyber-pink to-cyber-accent w-full animate-pulse">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 pt-8 border-t border-cyber-accent/10 grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="font-mono font-black text-xl text-cyber-accent">100+</div>
+                                <div class="font-mono text-[9px] text-cyber-star/40">PUSH/WK</div>
+                            </div>
+                            <div>
+                                <div class="font-mono font-black text-xl text-cyber-pink">0</div>
+                                <div class="font-mono text-[9px] text-cyber-star/40">FATAL_ERR*</div>
+                            </div>
+                            <div>
+                                <div class="font-mono font-black text-xl text-cyber-accent">∞</div>
+                                <div class="font-mono text-[9px] text-cyber-star/40">FUEL_COFFEE</div>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <span class="text-[8px] text-cyber-star/20 font-mono">*PRE-COMPILATION DATA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transmission Section (Contact) -->
+    <section id="transmission" class="relative py-32 overflow-hidden border-t border-cyber-accent/10">
+        <div class="absolute inset-0 cyber-bg opacity-40"></div>
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#00F0FF 0.5px, transparent 0.5px); background-size: 20px 20px;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <span class="font-mono text-cyber-accent text-[10px] tracking-[0.6em]">OPEN_CHANNEL_UPLINK</span>
+                <h2 class="font-mono font-black text-5xl md:text-7xl mt-4 mb-6 text-cyber-star skew-x-[-10deg]">INITIATE_PING</h2>
+                <p class="font-mono text-xs text-cyber-star/40 uppercase tracking-widest">Awaiting remote connection request...</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <form class="glass-panel p-8 md:p-12 border border-cyber-accent/20 relative"
+                    onsubmit="event.preventDefault(); alert('Packet Transmitted.');">
+                    <div class="absolute top-0 right-0 w-2 h-2 bg-cyber-accent animate-flicker"></div>
+                    
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="font-mono text-[10px] text-cyber-accent/50">NODE_ID</label>
+                                <input type="text" required class="w-full bg-black/40 border border-cyber-accent/20 px-4 py-3 font-mono text-sm text-cyber-star focus:outline-none focus:border-cyber-accent transition-all hover:bg-black/60">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-mono text-[10px] text-cyber-accent/50">RETURN_FREQ</label>
+                                <input type="email" required class="w-full bg-black/40 border border-cyber-accent/20 px-4 py-3 font-mono text-sm text-cyber-star focus:outline-none focus:border-cyber-accent transition-all hover:bg-black/60">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="font-mono text-[10px] text-cyber-accent/50">ENC_MESSAGE</label>
+                            <textarea rows="5" required class="w-full bg-black/40 border border-cyber-accent/20 px-4 py-3 font-mono text-sm text-cyber-star focus:outline-none focus:border-cyber-accent transition-all hover:bg-black/60 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="cyber-btn w-full py-4 font-mono font-bold tracking-[0.5em] text-xs">
+                            EXECUTE_PING
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-16 flex justify-center gap-10 flex-wrap opacity-60 grayscale hover:grayscale-0 transition-all">
+                    <a href="https://github.com/HunterSouvik" target="_blank" class="font-mono text-[10px] text-cyber-star/80 hover:text-cyber-accent">GITHUB_PUB</a>
+                    <a href="https://www.youtube.com/c/huntersouvik" target="_blank" class="font-mono text-[10px] text-cyber-star/80 hover:text-cyber-accent">YT_LOGS</a>
+                    <a href="https://discord.gg/UbV5sk792x" target="_blank" class="font-mono text-[10px] text-cyber-star/80 hover:text-cyber-accent">DISC_NET</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-12 border-t border-cyber-accent/5 bg-cyber-900/50">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-2 h-2 bg-cyber-accent animate-pulse"></div>
+                <span class="font-mono text-cyber-star/30 text-[10px] tracking-widest">HUNTER.DEV // PORT_8080 // SYS_PROD</span>
+            </div>
+
+            <div class="font-mono text-[10px] tracking-[0.2em]">
+                <span class="text-cyber-accent/40">DATETIME:</span> <span id="systemTime" class="text-cyber-star">00:00:00:000</span>
+            </div>
+
+            <div class="font-mono text-cyber-star/20 text-[9px]">
+                © 2026_HNTR_SVK. NO RIGHTS RESERVED. CODE IS FREE.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cyber Canvas - Digital Rain / Grid
+        const canvas = document.getElementById('cyberCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+
+        const charSet = "010101011100101ｦｲｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ";
+        const chars = charSet.split("");
+        const fontSize = 14;
+        const columns = Math.ceil(w / fontSize);
+        const drops = Array(columns).fill(0);
+
+        function drawRain() {
+            ctx.fillStyle = "rgba(5, 5, 16, 0.05)";
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = "#00F0FF";
+            ctx.font = `${fontSize}px JetBrains Mono`;
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > h && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        function animate() {
+            drawRain();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            drops.length = Math.ceil(w / fontSize);
+            drops.fill(0);
+        });
+
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX - 10,
+                y: e.clientY - 10,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+            // Update Canvas Mouse Tracker (optional background reaction)
+        });
+
+        const hoverElements = document.querySelectorAll('a, button, .glass-panel, .cyber-btn');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+        });
+
+        // Typewriter Logic
+        const phrases = [
+            "> INITIATING_HACKER_PROTOCOL...",
+            "> DECRYPTING_CORE_SYTEMS...",
+            "> BYPASSING_SECURITY_WALLS...",
+            "> ACCESSING_ROOT_REPOSITORIES...",
+            "> COMPILING_CYBER_ASSETS..."
+        ];
+        const typewriterElement = document.getElementById('typewriter');
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        let typeSpeed = 50;
+
+        function handleTypewriter() {
+            const currentPhrase = phrases[phraseIdx];
+            if (isDeleting) charIdx--;
+            else charIdx++;
+
+            typewriterElement.textContent = currentPhrase.substring(0, charIdx);
+
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 1500;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                typeSpeed = 500;
+            } else {
+                typeSpeed = isDeleting ? 30 : 70;
+            }
+            setTimeout(handleTypewriter, typeSpeed);
+        }
+        handleTypewriter();
+
+        // Reveal animations with GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray('.glass-panel').forEach(panel => {
+            gsap.from(panel, {
+                scrollTrigger: panel,
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        });
+
+        function updateTime() {
+            const now = new Date();
+            const h = String(now.getUTCHours()).padStart(2, '0');
+            const m = String(now.getUTCMinutes()).padStart(2, '0');
+            const s = String(now.getUTCSeconds()).padStart(2, '0');
+            const ms = String(now.getUTCMilliseconds()).padStart(3, '0');
+            document.getElementById('systemTime').textContent = `${h}:${m}:${s}:${ms}`;
+        }
+        setInterval(updateTime, 50);
+    </script>
+</body>
+
+</html>
